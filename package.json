@@ -1,0 +1,37 @@
+{
+  "name": "@stripe-internal/runthrough",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scripted walkthrough player for design prototypes. Install it, pass your flows, and the transport bar and cursor come with it.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "source": "./src/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build --config vite.config.js",
+    "npm-publish": "npm run build && npm-publish --package-only"
+  },
+  "peerDependencies": {
+    "@sail/icons": "*",
+    "@sail/ui": "*",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "react-router-dom": ">=6"
+  },
+  "devDependencies": {
+    "@stripe-internal/npm-publish": "^4.1.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.2"
+  }
+}
