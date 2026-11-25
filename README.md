@@ -60,24 +60,3 @@ export const MY_FLOW = {
 `autoplayDelayMs` on a scenario waits before `?runthroughPlay=1` starts playback. Set `autoplayDelayStepIndex` when only one restored step needs that wait, for example while a suggestion finishes filling a field.
 
 The bar publishes its height on `--prototype-runthrough-bar-height` (`PROTOTYPE_RUNTHROUGH_BAR_HEIGHT_CSS_VAR`). Reserve that space at the bottom of the page so the timeline does not cover it.
-
-## Publish
-
-This package is packed with `@stripe-internal/npm-publish` for Artifactory (`npm.stripe` / the internal registry). The tool requires:
-
-- a scope it accepts (`@stripe-internal` is one)
-- `"private": true` in this file (the tool removes it while packing)
-- no `publishConfig`
-
-Publishing from a laptop is rejected. Pack a tarball, then send that tarball through [Publishing packages](https://trailhead.corp.stripe.com/docs/frontend/development/publishing-packages) (`go/js-package-publishing`).
-
-```bash
-npm install --legacy-peer-deps
-npm run npm-publish
-```
-
-`npm run npm-publish` builds `dist/` and runs `npm-publish --package-only`. The command prints the tarball path. Hand that tarball to the publishing flow. Consumers then install the version you published:
-
-```bash
-npm install @stripe-internal/runthrough
-```
