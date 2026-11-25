@@ -1,7 +1,6 @@
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Icon, NativeSelect } from '@sail/ui';
-import { cancel, pause as pauseIcon, settings } from '@sail/icons/react/Icon';
+import { NativeSelect } from '@sail/ui';
 import {
   PROTOTYPE_RUNTHROUGH_PLAYBACK_SPEED_OPTIONS,
   usePrototypeRunthrough,
@@ -111,6 +110,34 @@ function PrototypeRunthroughBarPlayUntilNextIcon({ size = 16 }) {
   );
 }
 
+function PrototypeRunthroughBarPauseIcon({ size = 16 }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 16 16" fill="currentColor">
+      <path d="M4.75 3.25H6.75V12.75H4.75V3.25Z" />
+      <path d="M9.25 3.25H11.25V12.75H9.25V3.25Z" />
+    </svg>
+  );
+}
+
+function PrototypeRunthroughBarCloseIcon({ size = 16 }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 16 16" fill="currentColor">
+      <path d="M4.1 3.2L8 7.1L11.9 3.2L12.8 4.1L8.9 8L12.8 11.9L11.9 12.8L8 8.9L4.1 12.8L3.2 11.9L7.1 8L3.2 4.1L4.1 3.2Z" />
+    </svg>
+  );
+}
+
+function PrototypeRunthroughBarSettingsIcon({ size = 16 }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 16 16" fill="currentColor">
+      <path
+        fillRule="evenodd"
+        d="M8.48 3.47L9.71 2.04L11.99 3.25L11.49 5.08L12.16 6.15L14.02 6.5L14.11 9.08L12.28 9.56L11.68 10.67L12.31 12.46L10.12 13.83L8.79 12.48L7.52 12.53L6.29 13.96L4.01 12.75L4.51 10.92L3.84 9.85L1.98 9.5L1.89 6.92L3.72 6.44L4.32 5.33L3.69 3.54L5.88 2.17L7.21 3.52ZM8 5.95a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 1 0 0-4.1Z"
+      />
+    </svg>
+  );
+}
+
 const PROTOTYPE_RUNTHROUGH_SHEET_EDGE_HEIGHT = 16;
 const PROTOTYPE_RUNTHROUGH_SHEET_OPEN_RATIO = 0.28;
 
@@ -214,7 +241,7 @@ function PrototypeRunthroughPullUp({
             cursor: 'pointer',
           }}
         >
-          <Icon icon={settings} size="small" />
+          <PrototypeRunthroughBarSettingsIcon />
         </button>
         {timingOpen ? (
           <div style={{
@@ -559,7 +586,7 @@ export default function PrototypeRunthroughBar() {
             primary
           >
             {isPlaying ? (
-              <Icon icon={pauseIcon} size="small" />
+              <PrototypeRunthroughBarPauseIcon />
             ) : showReplayIcon ? (
               <PrototypeRunthroughBarReplayIcon />
             ) : (
@@ -616,7 +643,7 @@ export default function PrototypeRunthroughBar() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
         <PrototypeRunthroughBarIconButton label="Exit runthrough" onClick={stop}>
-          <Icon icon={cancel} size="small" />
+          <PrototypeRunthroughBarCloseIcon />
         </PrototypeRunthroughBarIconButton>
       </div>
       </div>

@@ -25,7 +25,6 @@ export default defineConfig({
         'react/jsx-runtime',
         'react-router-dom',
         '@sail/ui',
-        '@sail/icons/react/Icon',
       ],
     },
   },

@@ -6,7 +6,7 @@ Scripted walkthrough player for design prototypes. One install gives you the pro
 npm install @stripe-internal/runthrough
 ```
 
-Sail is not a published package. The host prototype resolves `@sail/ui` and `@sail/icons` the same way it already does, usually by aliasing them at the local Mint checkout. React and React Router come from the host.
+Sail is not a published package. The host prototype resolves `@sail/ui` the same way it already does, usually by aliasing it at the local Mint checkout. Icons in this package are drawn locally. React and React Router come from the host.
 
 ## Use it
 

@@ -23,7 +23,6 @@
     "npm-publish": "npm run build && npm-publish --package-only"
   },
   "peerDependencies": {
-    "@sail/icons": "*",
     "@sail/ui": "*",
     "react": ">=18",
     "react-dom": ">=18",
