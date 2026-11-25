@@ -60,3 +60,29 @@ export const MY_FLOW = {
 `autoplayDelayMs` on a scenario waits before `?runthroughPlay=1` starts playback. Set `autoplayDelayStepIndex` when only one restored step needs that wait, for example while a suggestion finishes filling a field.
 
 The bar publishes its height on `--prototype-runthrough-bar-height` (`PROTOTYPE_RUNTHROUGH_BAR_HEIGHT_CSS_VAR`). Reserve that space at the bottom of the page so the timeline does not cover it.
+
+## Sample prompt for an agent to write a runthrough
+
+Replace the brackets. The steps use the same screen names as the list above them.
+
+Screens:
+
+| Screen | Route | What is on it |
+| --- | --- | --- |
+| `[Home screen]` | `/[home]` | `[Starting screen. A control opens the next screen.]` |
+| `[Settings screen]` | `/[settings]` | `[Opened from Home. A control opens the next screen.]` |
+| `[Profile screen]` | `/[settings]/[profile]` | `[Opened from Settings. A field stays on this screen.]` |
+
+```text
+Add a runthrough for [task] with @stripe-internal/runthrough.
+
+Screens:
+1. [Home screen] at /[home]. [What the person sees.]
+2. [Settings screen] at /[settings]. [What the person sees.]
+3. [Profile screen] at /[settings]/[profile]. [What the person sees.]
+
+Steps:
+1. On [Home screen], [open settings]. Press [settings-link]. Go to [Settings screen].
+2. On [Settings screen], [choose profile]. Press [profile-link]. Go to [Profile screen].
+3. On [Profile screen], [save the name]. Stay on [Profile screen]. The [name field] shows [sample name].
+```
